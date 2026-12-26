@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat Corner | Inaba Churu</title>
+<meta name="claude:search" content="A community wall where cat owners post a photo and story of their cat. Visitors browse the wall, like and comment on posts, and vote for their favourite cat. Cream and navy design with a hero carousel, similar to a pet photo contest or cat social feed. A final section links to the Inaba Churu website, social accounts and example store areas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800&family=Pacifico&display=swap">
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="bgMusic" src="inaba-music.mp3" preload="auto"></audio>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="catclip" clipPathUnits="objectBoundingBox"><path d="M0.07,0.40 L0.05,0.07 Q0.05,0.02 0.10,0.045 L0.33,0.20 Q0.5,0.15 0.67,0.20 L0.90,0.045 Q0.95,0.02 0.95,0.07 L0.93,0.40 Q1,0.52 0.97,0.70 Q0.90,1 0.5,1 Q0.10,1 0.03,0.70 Q0,0.52 0.07,0.40Z"/></clipPath></defs></svg>
+<div class="sd"><a href="#top" aria-label="Home"></a><a href="#about" aria-label="About"></a><a href="#vote" aria-label="Vote"></a><a href="#wall" aria-label="The wall"></a><a href="#know" aria-label="Know more"></a></div>
+<header class="hero" id="top">
+ <div class="wrap" style="width:100%"><nav class="top"><a class="logo" href="#top" aria-label="Inaba Churu"><img src="logo.png" alt="Inaba Churu"></a>
+  <div class="menu"><a href="#top" class="on">Home</a><a href="#about">About</a><a href="#vote">Vote</a><a href="#wall">The wall</a><a href="#know">Know more</a></div>
+  <div class="nav-actions"><div class="volume-wrap" id="volumeWrap"><button class="sound-toggle" id="volumeToggle" type="button" aria-label="Adjust music volume" aria-expanded="false" aria-controls="musicVolume"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><label class="volume-control"><input id="musicVolume" type="range" min="0" max="100" value="55" aria-label="Music volume"></label></div><button class="pill coral" id="navPost">Post your cat</button></div></nav></div>
+ <div class="wrap main">
+  <div class="copy">
+   <h1><span class="c">Show</span> Off<br>Your Cat<br><span class="c">Win Hearts</span></h1>
+   <p>Post a photo of your cat and tell their story. Browse other cats, leave a like or a comment, and vote for your favourite.</p>
+   <div class="row"><button class="pill coral" id="heroPost">Post your cat ↗</button><a class="pill ghost" href="#vote">Vote here</a></div>
+   <div class="rep"><i></i>Our community</div>
+   <div class="stats"><div><b id="sCats">0</b><span>Cats posted</span></div><div><b id="sVotes">0</b><span>Votes cast</span></div><div><b id="sCm">0</b><span>Comments</span></div></div>
+  </div>
+  <div class="stage" id="stage">
+   <div class="cat" id="catv"><div class="track" id="track"></div></div>
+   <button class="arr" id="prev" aria-label="Previous">←</button><button class="arr" id="next" aria-label="Next">→</button>
+   <div class="dots" id="dots"></div><div class="hint">Scroll, swipe or drag to browse</div>
+   <div class="under"><a class="more" href="#about">How it works ↓</a></div>
+  </div>
+ </div>
+</header>
+
+<section id="about"><div class="wrap">
+ <h2 class="sec-h rv">How it works</h2>
+ <p style="max-width:560px;margin:0">Cat Corner is a friendly space where every cat gets their moment. No ads, just whiskers.</p>
+ <div class="steps">
+  <div class="step rv" style="--d:0.1s"><div class="n">01</div><h3>Post</h3><p>Upload a photo, give your cat a name and share the story: how you met, what they’re like, their worst habits.</p></div>
+  <div class="step rv" style="--d:0.2s"><div class="n">02</div><h3>Like &amp; comment</h3><p>Scroll the wall, send a heart to the cats you love and say hello to their humans.</p></div>
+  <div class="step rv" style="--d:0.4s"><div class="n">03</div><h3>Vote</h3><p>Pick your favourite cat of the moment. You get one vote, and you can change it any time.</p></div>
+ </div>
+</div></section>
+
+<section class="vote" id="vote"><div class="wrap rv">
+ <h2 class="sec-h">Vote here</h2>
+ <p>Which cat has stolen your heart? Choose from the posts on the wall.</p>
+ <button class="pill" id="voteBtn">Pick your favourite</button>
+ <div class="lead" id="lead"></div>
+</div></section>
+
+<section id="wall"><svg class="peekcat" viewBox="0 0 200 90" aria-hidden="true"><path class="f" d="M20 90Q22 50 34 28L40 6Q42 2 46 4L74 22Q100 16 126 22L154 4Q158 2 160 6L166 28Q178 50 180 90Z"/><circle class="e" cx="78" cy="58" r="6"/><circle class="e" cx="122" cy="58" r="6"/></svg><div class="wrap">
+ <div class="bar rv"><div><h2 class="sec-h" style="margin:0">The wall</h2><div id="status">Loading cats…</div></div><button class="pill" id="wallPost">Post your cat</button></div>
+ <div id="grid"></div>
+</div></section>
+
+<section class="know" id="know"><div class="wrap">
+ <div class="kh rv"><h2 class="sec-h">Know more</h2>
+  <p>Love what you see? Learn more about Inaba Churu, follow along for new treats and cat content, and find places to pick them up near you.</p>
+  <a class="pill coral" href="https://inabafoods.com/" target="_blank" rel="noopener noreferrer">Visit the Inaba website ↗</a></div>
+ <div class="kgrid">
+  <div class="kcol rv"><h3>Follow &amp; explore</h3><div class="soc" id="soc"></div></div>
+  <div class="kcol rv" style="--d:.12s"><h3>Where to find us</h3><div class="loc" id="loc"></div></div><!-- example areas only: edit the LOCS list in the script -->
+ </div>
+</div></section>
+<footer>Made with love for cats.</footer>
+
+<dialog id="dPost"><button class="pill ghost close" id="cPost">Close</button><h2>Post your cat</h2>
+ <form id="fPost">
+  <label for="pPhoto">Photo</label><input id="pPhoto" type="file" accept="image/*">
+  <label for="pName">Cat’s name</label><input id="pName" maxlength="40" required>
+  <label for="pOwner">Username</label><input id="pOwner" maxlength="40" required>
+  <label for="pStory">Their story</label><textarea id="pStory" rows="5" maxlength="1200" required></textarea>
+  <div class="row" style="margin-top:16px"><button class="pill red" id="pGo" type="submit">Share my cat</button></div>
+ </form></dialog>
+
+<dialog id="dVote"><button class="pill ghost close" id="cVote">Close</button><h2>Vote for your favourite</h2><p class="vh">Only cats you’ve liked show up here. Tap the ♡ on a post on the wall to add one.</p><div id="picks"></div></dialog>
+<dialog id="dView" class="view-dialog" aria-labelledby="viewName"><div class="view-post"><div class="view-media"><img id="viewPhoto" alt=""></div><div class="view-side"><div class="view-header"><span class="view-avatar" id="viewAvatar"></span><b id="viewOwner"></b><button class="pill ghost view-close" id="cView" type="button">Close</button></div><div class="view-actions" id="viewActions"></div><div class="view-copy"><h2 id="viewName"></h2><p class="view-story" id="viewStory"></p><p class="view-meta" id="viewMeta"></p></div><div class="view-comments" id="viewComments"></div></div></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
