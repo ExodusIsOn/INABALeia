@@ -59,15 +59,27 @@ musicVolume.value=String(Math.round(userVolume*100));
 bgMusic.volume=userVolume;
 bgMusic.muted=false;
 bgMusic.addEventListener('timeupdate',()=>{if(bgMusic.currentTime>=179)bgMusic.currentTime=0});
-let volumeFade=null;
-function fadeMusic(){clearInterval(volumeFade);const target=userVolume*musicSectionFactor;volumeFade=setInterval(()=>{const next=bgMusic.volume+(target-bgMusic.volume)*.12;if(Math.abs(target-bgMusic.volume)<.01)bgMusic.volume=target;else bgMusic.volume=next;if(Math.abs(target-bgMusic.volume)<.01)clearInterval(volumeFade)},40)}
+let volumeFade=null,musicFadeTarget=null;
+function fadeMusic(){
+  if(bgMusic.paused){clearInterval(volumeFade);volumeFade=null;musicFadeTarget=null;bgMusic.volume=userVolume;return}
+  const target=userVolume*musicSectionFactor;
+  if(target===musicFadeTarget)return;
+  musicFadeTarget=target;
+  clearInterval(volumeFade);
+  const start=bgMusic.volume,started=performance.now(),duration=320;
+  volumeFade=setInterval(()=>{
+    const progress=Math.min((performance.now()-started)/duration,1);
+    bgMusic.volume=start+(target-start)*progress;
+    if(progress===1){clearInterval(volumeFade);volumeFade=null}
+  },16);
+}
 function startMusic(){bgMusic.play().then(fadeMusic).catch(()=>{})}
 setTimeout(startMusic,500);
 ['pointerdown','keydown'].forEach(type=>addEventListener(type,function unlock(){if(bgMusic.paused)startMusic();removeEventListener(type,unlock)},{once:true}));
 volumeToggle.onclick=()=>{const open=volumeWrap.classList.toggle('open');volumeToggle.setAttribute('aria-expanded',String(open))};
 document.addEventListener('pointerdown',e=>{if(!volumeWrap.contains(e.target)){volumeWrap.classList.remove('open');volumeToggle.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){volumeWrap.classList.remove('open');volumeToggle.setAttribute('aria-expanded','false')}});
-musicVolume.oninput=()=>{userVolume=Number(musicVolume.value)/100;saved('cc_music_volume',String(userVolume));if(!bgMusic.paused)fadeMusic()};
+musicVolume.oninput=()=>{userVolume=Number(musicVolume.value)/100;saved('cc_music_volume',String(userVolume));if(bgMusic.paused)bgMusic.volume=userVolume;else fadeMusic()};
 addEventListener('scroll',fadeMusic,{passive:true});
 const rvs=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add('in'));
